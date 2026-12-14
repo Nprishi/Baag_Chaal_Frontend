@@ -1,0 +1,9 @@
+{
+  "name": "baagh-chal-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Baagh Chal browser frontend",
+  "scripts": {
+    "configure": "node scripts/generate-frontend-config.js"
+  }
+}

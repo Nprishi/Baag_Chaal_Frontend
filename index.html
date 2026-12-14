@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baagh Chal — Tigers vs Goats</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Main Menu -->
+    <section id="main-menu" class="screen active">
+      <h1 class="hero-title">BAAGH CHAL</h1>
+      <p class="subtitle">Traditional Nepali Strategy Game — Tigers vs Goats</p>
+      <p class="status-rules">Play against the computer, watch an AI demo, challenge a friend, or find a global opponent</p>
+      <div class="btn-row">
+        <button id="btn-start" class="btn-primary">START GAME</button>
+      </div>
+    </section>
+
+    <!-- Mode Selection -->
+    <section id="mode-screen" class="screen">
+      <div style="text-align: left; margin-bottom: 12px;">
+        <button id="btn-mode-back" class="btn-secondary btn-small">← BACK</button>
+      </div>
+      <h1 class="hero-title" style="font-size: 2.2rem;">CHOOSE GAME MODE</h1>
+      <p class="subtitle">Select how you want to play</p>
+      <div class="fast-mode-settings">
+        <label for="fast-think-time">Fast AI move delay (seconds per move)</label>
+        <input
+          id="fast-think-time"
+          type="number"
+          min="0.0000001"
+          max="5"
+          step="any"
+          value="0.0000001"
+          required
+        />
+        <p class="status-rules">
+          Enter 0.0000001 to 5 seconds. Very short delays run as fast as your browser allows;
+          total game time depends on how many moves are played.
+        </p>
+      </div>
+      <div class="btn-row">
+        <button id="btn-single" class="btn-primary">SINGLE PLAYER (VS AI)</button>
+        <button id="btn-two" class="btn-green">2 PLAYER (LOCAL)</button>
+        <button id="btn-demo" class="btn-tiger">DEMO (AI VS AI)</button>
+        <button id="btn-fast-demo" class="btn-green">FAST AI MATCH</button>
+        <button id="btn-online" class="btn-primary">ONLINE MATCH</button>
+      </div>
+    </section>
+
+    <section id="online-profile-screen" class="screen">
+      <button id="btn-profile-back" class="btn-secondary btn-small screen-back">← BACK</button>
+      <h1 class="hero-title">YOUR PLAYER</h1>
+      <p class="subtitle">Create a guest profile to save your virtual coins and play online.</p>
+      <div class="online-form">
+        <label for="online-nickname">Nickname</label>
+        <input id="online-nickname" type="text" minlength="2" maxlength="20" autocomplete="nickname" required />
+        <p id="online-profile-note" class="status-rules">New guest profiles start with 100 virtual coins.</p>
+        <button id="btn-online-continue" class="btn-primary">CONTINUE ONLINE</button>
+      </div>
+    </section>
+
+    <section id="online-lobby-screen" class="screen">
+      <button id="btn-lobby-back" class="btn-secondary btn-small screen-back">← BACK</button>
+      <h1 class="hero-title">ONLINE LOBBY</h1>
+      <p id="online-wallet-label" class="subtitle">Virtual coins: 100</p>
+      <p class="status-rules">Both players need 20 coins to start. Match rewards and lifelines use virtual coins only.</p>
+      <div class="online-card-grid">
+        <article class="online-card">
+          <h2>Global match</h2>
+          <p>Find an online opponent. The server randomly assigns Goats and Tigers.</p>
+          <button id="btn-global-search" class="btn-primary">SEARCH GLOBALLY</button>
+        </article>
+        <article class="online-card">
+          <h2>Play with a friend</h2>
+          <label for="host-role">Your role</label>
+          <select id="host-role">
+            <option value="GOAT_TURN">Goats</option>
+            <option value="TIGER_TURN">Tigers</option>
+          </select>
+          <button id="btn-friend-host" class="btn-green">HOST A FRIEND MATCH</button>
+          <label for="join-code">Six-digit friend code</label>
+          <input id="join-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456" />
+          <label for="join-role">Preferred role</label>
+          <select id="join-role">
+            <option value="GOAT_TURN">Goats</option>
+            <option value="TIGER_TURN">Tigers</option>
+          </select>
+          <button id="btn-friend-join" class="btn-tiger">JOIN FRIEND MATCH</button>
+          <p class="status-rules">If both players choose the same role, the server tosses and assigns opposite roles.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="online-wait-screen" class="screen">
+      <h1 id="online-wait-title" class="hero-title">FINDING A MATCH</h1>
+      <p id="online-wait-message" class="subtitle">Waiting for another player...</p>
+      <div id="friend-code-card" class="friend-code-card" hidden>
+        <p>Share this code with your friend</p>
+        <strong id="friend-code-value"></strong>
+        <button id="btn-copy-code" class="btn-secondary btn-small">COPY CODE</button>
+      </div>
+      <button id="btn-online-cancel" class="btn-secondary">CANCEL / BACK TO LOBBY</button>
+    </section>
+
+    <!-- Role Selection -->
+    <section id="role-screen" class="screen">
+      <div style="text-align: left; margin-bottom: 12px;">
+        <button id="btn-role-back" class="btn-secondary btn-small">← BACK</button>
+      </div>
+      <h1 class="hero-title" style="font-size: 2.2rem;">CHOOSE YOUR ROLE</h1>
+      <p id="role-subtitle" class="subtitle">The computer plays the other side</p>
+      <div class="btn-row">
+        <button id="btn-role-goat" class="btn-primary">GOATS (20)</button>
+        <button id="btn-role-tiger" class="btn-tiger">TIGERS (4)</button>
+      </div>
+    </section>
+
+    <!-- Gameplay -->
+    <section id="gameplay-screen" class="screen">
+      <div class="top-bar">
+        <button id="btn-ingame-menu" class="btn-secondary btn-small">MENU</button>
+        <div class="game-heading">
+          <h2>BAAGH CHAL</h2>
+          <div id="role-banner" class="role-banner"></div>
+        </div>
+        <div class="btn-row" style="margin-top: 0; gap: 8px;">
+          <button id="btn-undo" class="btn-secondary btn-small">UNDO MOVE</button>
+          <button id="btn-ingame-restart" class="btn-primary btn-small">RESTART</button>
+        </div>
+      </div>
+
+      <div class="game-content">
+        <div class="game-main">
+          <div class="board-wrap">
+            <canvas id="board-canvas" width="760" height="540"></canvas>
+          </div>
+          <div class="status-box">
+            <div id="status-main" class="status-main">Goat turn: Place a Goat!</div>
+            <div id="status-hint" class="status-rules">
+              Tigers need 5 captures to win • Goats win by trapping all Tigers
+            </div>
+          </div>
+          <div class="stats-bar">
+            <div class="stat-tigers">TIGERS: 4</div>
+            <div id="stat-placed" class="stat-placed">GOATS PLACED: 0</div>
+            <div id="stat-remaining" class="stat-remaining">TO PLACE: 20</div>
+            <div id="stat-captured" class="stat-captured">CAPTURED: 0 / 5</div>
+          </div>
+        </div>
+        <aside id="online-sidebar" class="online-sidebar" hidden>
+          <h3>ONLINE MATCH</h3>
+          <div id="online-match-opponent" class="online-opponent"></div>
+          <div class="online-wallet">
+            <span>Your coins</span><strong id="online-match-coins">100</strong>
+            <span>Opponent</span><strong id="online-opponent-coins">100</strong>
+          </div>
+          <div class="lifeline-actions">
+            <h4>LIFELINE · 100 COINS (KEEP 20 FOR MATCH)</h4>
+            <button id="btn-goat-revive" class="btn-small btn-green" disabled>REVIVE A GOAT</button>
+            <button id="btn-tiger-teleport" class="btn-small btn-tiger" disabled>TELEPORT A TIGER</button>
+            <p id="lifeline-hint" class="status-rules">Available once per match when it is your turn.</p>
+          </div>
+          <h4>MATCH ACTIVITY</h4>
+          <ol id="online-match-feed" class="online-match-feed"></ol>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameover-modal" class="modal-backdrop">
+    <div class="modal">
+      <h2 id="winner-title">GOATS WIN!</h2>
+      <p id="winner-reason">All Tigers are completely trapped!</p>
+      <details id="match-history" class="match-history" hidden>
+        <summary>View match history</summary>
+        <ol id="match-history-list"></ol>
+      </details>
+      <button id="btn-online-rematch" class="btn-green btn-small" hidden>PLAY AGAIN</button>
+      <button id="btn-online-lobby" class="btn-secondary btn-small" hidden>BACK TO LOBBY</button>
+      <button id="btn-online-quit" class="btn-secondary btn-small" hidden>QUIT ONLINE</button>
+      <div class="btn-row">
+        <button id="btn-play-again" class="btn-green btn-small" style="padding: 12px 20px;">PLAY AGAIN</button>
+        <button id="btn-overlay-menu" class="btn-secondary btn-small" style="padding: 12px 20px;">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="scripts/game-engine.js" defer></script>
+  <script src="scripts/socket-client.js" defer></script>
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>
